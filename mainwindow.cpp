@@ -37,6 +37,7 @@ void MainWindow::sendMessage()
     if(!textMessage->text().isEmpty())
     {
         client->sendMassege(textMessage->text().toUtf8());
+        textMessage->clear();
     }
 }
 
@@ -52,5 +53,5 @@ void MainWindow::disconnected()
 
 void MainWindow::printMessage(const QByteArray message)
 {
-    textBrowser->setText(message);
+    textBrowser->append(message);
 }
